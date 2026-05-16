@@ -1,1 +1,35 @@
-<app-city-list></app-city-list>
+<div class="container py-3">
+  <div class="card mb-4">
+    <div class="card-body">
+      <h1 class="h4 mb-3">WeatherAndes</h1>
+      <p class="mb-3">
+        Ingresa tu clave de WeatherAPI para obtener clima real desde el servicio.
+      </p>
+
+      <div class="row g-2 align-items-center">
+        <div class="col-md-8">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="WeatherAPI key"
+            [(ngModel)]="apiKey"
+          />
+        </div>
+        <div class="col-md-auto">
+          <button class="btn btn-primary" (click)="saveApiKey()">
+            Guardar clave
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="hasValidKey" class="alert alert-success mt-3 mb-0">
+        Clave válida configurada. El detalle de la ciudad usará WeatherAPI real.
+      </div>
+      <div *ngIf="!hasValidKey" class="alert alert-info mt-3 mb-0">
+        Ingresa una clave válida para consultar el clima.
+      </div>
+    </div>
+  </div>
+
+  <app-city-list></app-city-list>
+</div>

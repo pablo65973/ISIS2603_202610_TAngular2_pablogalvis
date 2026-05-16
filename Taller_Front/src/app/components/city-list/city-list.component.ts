@@ -1,4 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 import { City } from '../../models/city.model';
 import { CityService } from '../../services/city.service';
@@ -8,7 +9,7 @@ import { CityDetailComponent } from '../city-detail/city-detail.component';
 @Component({
   selector: 'app-city-list',
   standalone: true,
-  imports: [CityCreateComponent, CityDetailComponent],
+  imports: [CommonModule, CityCreateComponent, CityDetailComponent],
   templateUrl: './city-list.component.html'
 })
 export class CityListComponent implements OnInit {
